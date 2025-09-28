@@ -35,6 +35,14 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
+    // 使用vcpkg的zlib
+    const zlib_prefix = "D:/tools/scoop/apps/vcpkg/current/installed/x64-windows";
+    lib.addLibraryPath(.{ .cwd_relative = zlib_prefix ++ "/lib" });
+    lib.addIncludePath(.{ .cwd_relative = zlib_prefix ++ "/include" });
+    lib.linkSystemLibrary("zlib");
+    // 显式添加zlib库文件
+    lib.addObjectFile(.{ .cwd_relative = zlib_prefix ++ "/lib/zlib.lib" });
+
     lib.root_module.addImport("cfitsio", cfitsio_dep.module("cfitsio"));
     astroz_mod.addImport("cfitsio", cfitsio_dep.module("cfitsio"));
 

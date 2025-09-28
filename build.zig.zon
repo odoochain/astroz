@@ -5,11 +5,10 @@
     .minimum_zig_version = "0.16.0-dev.381+bc512648d",
     .dependencies = .{
         .cfitsio = .{
-            .url = "https://github.com/arrufat/cfitsio/archive/9a7161ff41600aaa28fd040989294fb60a58df38.tar.gz",
-            .hash = "cfitsio-4.6.2-LaSYAO4YAACT0MYEVI4nelpfX5lnyQi_MvupX-zSrdRH",
+            .path = "deps/cfitsio",
         },
         .zignal = .{
-            .url = "git+https://github.com/bfactory-ai/zignal#d7fc48ae3f06ae3533d929f185842b44020e502f",
+            .url = "git@github.com:bfactory-ai/zignal#d7fc48ae3f06ae3533d929f185842b44020e502f",
             .hash = "zignal-0.5.0-dev-OrZ3s8bMEgCCafyz_uBhoDKlHI58EAJXuyTuVySAnzkz",
         },
     },
