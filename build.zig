@@ -136,6 +136,7 @@ const EXAMPLE_NAMES = &.{
     "orbit_prop_impulse",
     "orbit_prop",
     "orbit_prop_visual",
+    "orbit_prop_visual_animated",
     "parse_ccsds_file_sync",
     "parse_ccsds",
     "parse_tle",
@@ -144,5 +145,6 @@ const EXAMPLE_NAMES = &.{
     "precess_star",
     "simple_spacecraft_orientation",
     "transfer_propagation",
+    "transfer_propagation_visual",
     "parse_fits_file",
 };
