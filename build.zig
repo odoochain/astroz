@@ -74,10 +74,30 @@ pub fn build(b: *std.Build) void {
             }),
         });
         example.root_module.addImport("astroz", astroz_mod);
+        example.root_module.addImport("zignal", zignal_dependency.module("zignal"));
 
         const example_run = b.addRunArtifact(example);
         examples_step.dependOn(&example_run.step);
+
+        // Add individual example steps
+        const individual_example_step = b.step("run-" ++ EXAMPLE_NAME, "Run " ++ EXAMPLE_NAME ++ " example");
+        individual_example_step.dependOn(&example_run.step);
     }
+
+    // Add a general run step that runs orbit_prop_visual by default
+    const run_step = b.step("run", "Run orbit_prop_visual example");
+    const orbit_visual_example = b.addExecutable(.{
+        .name = "orbit_prop_visual",
+        .root_module = b.createModule(.{
+            .target = target,
+            .root_source_file = b.path("examples/orbit_prop_visual.zig"),
+            .optimize = optimize,
+        }),
+    });
+    orbit_visual_example.root_module.addImport("astroz", astroz_mod);
+    orbit_visual_example.root_module.addImport("zignal", zignal_dependency.module("zignal"));
+    const orbit_visual_run = b.addRunArtifact(orbit_visual_example);
+    run_step.dependOn(&orbit_visual_run.step);
 
     // Test suite
     const tests_step = b.step("test", "Run test suite");
@@ -115,6 +135,7 @@ const EXAMPLE_NAMES = &.{
     "orbit_plane_change",
     "orbit_prop_impulse",
     "orbit_prop",
+    "orbit_prop_visual",
     "parse_ccsds_file_sync",
     "parse_ccsds",
     "parse_tle",
