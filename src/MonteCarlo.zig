@@ -1,4 +1,4 @@
-//! Monte Carlo simulation framework
+// Monte Carlo simulation framework
 
 const std = @import("std");
 const log = std.log;

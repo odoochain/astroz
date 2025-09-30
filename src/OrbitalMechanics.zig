@@ -1,4 +1,4 @@
-//! Base struct that provides various orbital mechanic functions
+// Base struct that provides various orbital mechanic functions
 
 const std = @import("std");
 const log = std.log;

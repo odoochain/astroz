@@ -1,4 +1,4 @@
-//! Custom datetime object for dealing with a variety of datetime formats.
+// Custom datetime object for dealing with a variety of datetime formats.
 
 const std = @import("std");
 

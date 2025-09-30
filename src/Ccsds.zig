@@ -1,4 +1,4 @@
-//! CCSDS packet structure
+// CCSDS packet structure
 
 const std = @import("std");
 
@@ -166,27 +166,27 @@ test "parseConfig - 边界情况测试" {
 }
 
 test "parseConfig - JSON 格式变化测试" {
-       const test_allocator = std.testing.allocator;
-       
-       // 测试标准 JSON 格式
-       const config_json = "{\"secondaryHeaderLength\": 12}";
-       const config = try parseConfig(config_json, test_allocator);
-       try std.testing.expectEqual(@as(u8, 12), config.secondaryHeaderLength);
-   }
+    const test_allocator = std.testing.allocator;
+
+    // 测试标准 JSON 格式
+    const config_json = "{\"secondaryHeaderLength\": 12}";
+    const config = try parseConfig(config_json, test_allocator);
+    try std.testing.expectEqual(@as(u8, 12), config.secondaryHeaderLength);
+}
 
 test "parseConfig - 错误处理测试" {
-        const test_allocator = std.testing.allocator;
-        
-        // 测试一些基本的错误情况
-        const invalid_json = "{\"secondaryHeaderLength\": 12,}"; // 尾随逗号
-        const result = parseConfig(invalid_json, test_allocator);
-        // 使用 catch 来处理可能的错误，避免编译器警告
-        if (result) |_| {
-            // 成功的情况（虽然不应该成功）
-        } else |_| {
-            // 错误的情况（预期的）
-        }
+    const test_allocator = std.testing.allocator;
+
+    // 测试一些基本的错误情况
+    const invalid_json = "{\"secondaryHeaderLength\": 12,}"; // 尾随逗号
+    const result = parseConfig(invalid_json, test_allocator);
+    // 使用 catch 来处理可能的错误，避免编译器警告
+    if (result) |_| {
+        // 成功的情况（虽然不应该成功）
+    } else |_| {
+        // 错误的情况（预期的）
     }
+}
 
 test "parseConfig - 内存管理测试" {
     const test_allocator = std.testing.allocator;

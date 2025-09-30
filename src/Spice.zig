@@ -1,4 +1,4 @@
-//! SPICE file structure
+// SPICE file structure
 const std = @import("std");
 const log = std.log;
 const ArrayList = std.ArrayList;

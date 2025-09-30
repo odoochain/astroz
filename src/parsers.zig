@@ -269,7 +269,7 @@ test "Vita49 Parser Test" {
     if (@import("builtin").os.tag == .windows) {
         return error.SkipZigTest;
     }
-    
+
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Vita49);
@@ -306,7 +306,7 @@ test "Vita49 Parser Test w/ Callback" {
     if (@import("builtin").os.tag == .windows) {
         return error.SkipZigTest;
     }
-    
+
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Vita49);
@@ -343,7 +343,7 @@ test "CCSDS Parser Test" {
     if (@import("builtin").os.tag == .windows) {
         return error.SkipZigTest;
     }
-    
+
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Ccsds);

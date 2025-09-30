@@ -1,4 +1,4 @@
-//! Various functions to perform the astrodynamics calculations
+// Various functions to perform the astrodynamics calculations
 
 const std = @import("std");
 const Tle = @import("Tle.zig");

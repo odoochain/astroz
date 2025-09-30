@@ -1,5 +1,5 @@
-//! Equatorial Coordinate System is a commonly used coordinate system in astronomy as it doesnt rely on
-//! the position of the viewer. Allowing you to find what you're looking easily without conversion
+// Equatorial Coordinate System is a commonly used coordinate system in astronomy as it doesnt rely on
+// the position of the viewer. Allowing you to find what you're looking easily without conversion
 
 const std = @import("std");
 const Datetime = @import("Datetime.zig");

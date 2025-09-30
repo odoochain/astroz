@@ -1,4 +1,4 @@
-//! World Coordinate System is commonly used
+// World Coordinate System is commonly used
 const std = @import("std");
 const constants = @import("constants.zig");
 const calculations = @import("calculations.zig");

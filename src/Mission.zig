@@ -1,4 +1,4 @@
-//! Base struct for mission planning
+// Base struct for mission planning
 
 const std = @import("std");
 const log = std.log;

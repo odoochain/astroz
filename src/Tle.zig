@@ -1,6 +1,6 @@
-//! The proper TLE struct
-//! You should only call this when you are parsing a TLE
-//! The FirstLine and SecondLine are being built by the parse method
+// The proper TLE struct
+// You should only call this when you are parsing a TLE
+// The FirstLine and SecondLine are being built by the parse method
 
 const std = @import("std");
 const DateTime = @import("Datetime.zig");

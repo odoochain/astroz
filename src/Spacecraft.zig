@@ -1,4 +1,4 @@
-//! Base struct that takes the inputs needed to determine future orbit paths.
+// Base struct that takes the inputs needed to determine future orbit paths.
 
 const std = @import("std");
 const log = std.log;
