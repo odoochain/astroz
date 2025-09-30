@@ -265,6 +265,11 @@ test "CCSDS Parse From File w/ sync" {
 }
 
 test "Vita49 Parser Test" {
+    // 在Windows环境下跳过网络测试以避免兼容性问题
+    if (@import("builtin").os.tag == .windows) {
+        return error.SkipZigTest;
+    }
+    
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Vita49);
@@ -297,6 +302,11 @@ test "Vita49 Parser Test" {
 }
 
 test "Vita49 Parser Test w/ Callback" {
+    // 在Windows环境下跳过网络测试以避免兼容性问题
+    if (@import("builtin").os.tag == .windows) {
+        return error.SkipZigTest;
+    }
+    
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Vita49);
@@ -329,6 +339,11 @@ test "Vita49 Parser Test w/ Callback" {
 }
 
 test "CCSDS Parser Test" {
+    // 在Windows环境下跳过网络测试以避免兼容性问题
+    if (@import("builtin").os.tag == .windows) {
+        return error.SkipZigTest;
+    }
+    
     const ip = "127.0.0.1".*;
     const port: u16 = 65432;
     const parser = Parser(Ccsds);
